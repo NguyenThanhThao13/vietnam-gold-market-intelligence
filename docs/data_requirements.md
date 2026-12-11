@@ -24,6 +24,7 @@ Decision (2026-12-10): **monthly frequency (monthly averages) for the MVP**; dai
 - IMF note for Vietnam: "Data refer to the midpoint of the average buying and selling rates quoted by the commercial banks authorized to deal in the organized foreign exchange market." Standard source: State Bank of Vietnam, General Statistics Office.
 - Approximation: average of a product ≠ product of averages (world price in VND uses monthly averages) → small error, limitation.
 - Raw data is stored locally in `data/raw/` and is not pushed to GitHub.
+- IMF Exchange Rates (ER) downloaded range 2001-01 → 2026-08.
 
 ## Candidate datasets (evaluated 2026-12-10)
 
