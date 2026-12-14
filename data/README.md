@@ -28,7 +28,7 @@
   - Rename the long column: usd_vnd
   - usd_vnd: Vietnamese dong per US dollar
   - Convert `YYYY-Mmm` from text to datetime.
-  - Keep months from 2009-08 to 2026-08 (inclusive). Result: 205 months.
+  - Keep months from 2009-10 to 2026-08 (inclusive). Result: 203 months.
 - **Licence:**
 Public (Unrestricted)
 ## 2. International gold price (World Bank via datasets/gold-prices)
@@ -46,13 +46,13 @@ Public (Unrestricted)
   - Long format: monthly average price per row  ( 2327 rows × 2 columns).
   - Key columns: `Date`, `Price` .
   - Watch out: the file contains **the full history from 1833**, not only the period used in this project.
-  - `Date` has no day, year-month only (e.g. `2009-08`).
+  - `Date` has no day, year-month only (e.g. `2009-10`).
   - World gold price definition (World Bank Pink Sheet): "spot average of daily rates" from June 2025; before: "(UK), 99.5% fine, London afternoon fixing, average of daily rates". → Methodology change in June 2025.
   - Price: world_price_usd_per_oz
   - Price (1833–1959): annual values repeated for each month (source: Timothy Green's Historical Gold Price Table).
 - **Processing (in notebook 01):**
   - Convert `Date` from text to datetime.
-  - Keep months from 2009-08 to 2026-08 (inclusive). Result: 205 months.
+  - Keep months from 2009-10 to 2026-08 (inclusive). Result: 203 months.
 - **Licence:**
 Public Domain (PDDL)
 

@@ -11,7 +11,7 @@ Decision (2026-12-10): **monthly frequency (monthly averages) for the MVP**; dai
 | world_gold_price | International gold price, World Bank Pink Sheet monthly average | USD/troy oz | Monthly (average) | datasets/gold-prices (World Bank Pink Sheet) | 1960 → 2026-11 | Public Domain (PDDL) |
 | usd_vnd_rate | Exchange rate: VND per 1 USD, period average (midpoint of banks' buying/selling rates) | VND/USD | Monthly (period average) | IMF Exchange Rates (ER) | 1983-01 → 2026-08 | IMF terms ? |
 
-**Common sample: 2009-08 → 2026-08 (≈ 205 months).** July 2009 is dropped because SJC data starts on 2009-07-22 (not a full-month average); the exchange rate ends in 2026-08 (publication lag).
+**Common sample: 2009-10 → 2026-08 ( 203 months).** July 2009 is dropped because SJC data starts on 2009-07-22 (not a full-month average); the exchange rate ends in 2026-08 (publication lag).
 
 ## Notes
 - SJC history available from 2009-07-22 (checked 2026-12-09).
@@ -25,6 +25,7 @@ Decision (2026-12-10): **monthly frequency (monthly averages) for the MVP**; dai
 - Approximation: average of a product ≠ product of averages (world price in VND uses monthly averages) → small error, limitation.
 - Raw data is stored locally in `data/raw/` and is not pushed to GitHub.
 - IMF Exchange Rates (ER) downloaded range 2001-01 → 2026-08.
+- Months with fewer than 15 SJC price days are excluded (2009-09 has 9)
 
 ## Candidate datasets (evaluated 2026-12-10)
 

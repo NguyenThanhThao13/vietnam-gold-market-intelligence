@@ -29,7 +29,7 @@ Raw data is stored locally and **not redistributed** in this repository. Full so
 
 ## Method (planned)
 
-- **Sample:** 2009-08 → 2026-08 (≈ 205 months; the period covered by all three sources).
+- **Sample:** 2009-10 → 2026-08 ( 203 months; the period covered by all three sources).
 - **SJC price:** midpoint = (buy + sell) / 2, averaged per month. Buy and sell prices are used as robustness checks.
 - **World price in VND per tael:**
 
