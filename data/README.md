@@ -28,7 +28,7 @@
   - Rename the long column: usd_vnd
   - usd_vnd: Vietnamese dong per US dollar
   - Convert `YYYY-Mmm` from text to datetime.
-  - Keep months from 2009-10 to 2026-08 (inclusive). Result: 203 months.
+  - Keep months from 2009-9 to 2026-08 (inclusive). Result: 204 months.
 - **Licence:**
 Public (Unrestricted)
 ## 2. International gold price (World Bank via datasets/gold-prices)
@@ -52,10 +52,37 @@ Public (Unrestricted)
   - Price (1833–1959): annual values repeated for each month (source: Timothy Green's Historical Gold Price Table).
 - **Processing (in notebook 01):**
   - Convert `Date` from text to datetime.
-  - Keep months from 2009-10 to 2026-08 (inclusive). Result: 203 months.
+  - Keep months from 2009-9 to 2026-08 (inclusive). Result: 204 months.
 - **Licence:**
 Public Domain (PDDL)
 
-## 3. SJC gold price
-To be added after data collection.
+## 3. SJC gold price (webgia.com)
+- **Source & link:**
+    https://webgia.com/gia-vang/sjc/
+    Republishes the official prices of Saigon Jewelry Company (SJC). Spot-checked against sjc.com.vn on 3 dates: values matched.
+- **How to download:**
+     - Python script in notebook 02 (`requests` + `pd.read_html`), one page per day.
+     - URL pattern: `https://webgia.com/gia-vang/sjc/DD-MM-YYYY.html`
+     - 2-second pause between requests.
+     - File format: CSV
+     - Downloaded on 2026-12-14
+- **File name in data/raw/ and download date:**
+     - `sjc_daily_YYYY.csv`: 18 files, one per year (2009–2026).
+- **Structure (raw file):**
+  - One row per calendar day (365 or 366 rows per file).
+  - Key columns: `date`, `buy`, `sell`, `mid`.
+  - Unit: million VND per tael (lượng).
+  - Watch out: days without a price (Sundays, public holidays, Tết) are kept as empty values (NaN).
+  - Watch out: past dates on webgia show only one table (SJC, million VND/tael). The detailed table by region (VND/chỉ) appears only for the current day, so it is not used.
+- **Processing (in notebooks 02 and 01):**
+  - When SJC updated the price several times in one day, `buy` and `sell` are the average of all updates that day.
+  - `mid` = (`buy` + `sell`) / 2.
+  - Combine the 18 yearly files, then take the monthly average of `buy`, `sell` and `mid`.
+  - `n_days` = number of days with a price in the month.
+  - Keep only months with `n_days` ≥ 15. Reason: Tết 2013 (February) still had 17 days with a price, so 15 keeps normal Tết months with a small safety margin, but removes months with only part of the data.
+  - Months removed: 2009-07 (4 days), 2009-08 (0 days: no data on webgia), 2009-09 (9 days).
+  - Keep months from 2009-10 to 2026-08 (inclusive). Result: 203 months.
+  - Output: `data/processed/sjc_monthly.csv`
+- **Licence:**
+No terms of use found on webgia.com; robots.txt allows all crawlers. Data used for non-commercial research only.
 
