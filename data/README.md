@@ -19,7 +19,8 @@
   - Wide format: Timeseries per row  ( 7701 rows × 472 columns).
   - Key columns: `SERIES_CODE`, Time columns named like 2001-M01 (YYYY-Mmm), plus annual (2001) and quarterly (2001-Q1) columns, `COUNTRY`, `FREQUENCY`, `TYPE_OF_TRANSFORMATION`, `INDICATOR`.
   - The row for Viet Nam is identified by `SERIES_CODE = VNM.XDC_USD.PA_RT.M`.
-  - Watch out: the file contains **all Countries**, not only the one selected on the website.
+  - Watch out: the file contains **all countries**, not only the one selected on the website.
+  - Watch out: the value for **2025-08 is missing** at the source (IMF).
   - annual, quarterly and monthly columns are mixed.
 - **Processing (in notebook 01):**
   - Keep only `SERIES_CODE = VNM.XDC_USD.PA_RT.M`.
@@ -28,7 +29,9 @@
   - Rename the long column: usd_vnd
   - usd_vnd: Vietnamese dong per US dollar
   - Convert `YYYY-Mmm` from text to datetime.
-  - Keep months from 2009-9 to 2026-08 (inclusive). Result: 204 months.
+  - Keep months from 2009-09 to 2026-08 (inclusive). Result: 204 months.
+  - 2025-08 is kept as an empty value (NaN) in this file. It is filled by linear interpolation in notebook 03 (25,177.945 VND/USD), because no alternative source with the same definition was found.
+  - Output: `data/processed/exchange_rate_monthly.csv`
 - **Licence:**
 Public (Unrestricted)
 ## 2. International gold price (World Bank via datasets/gold-prices)
@@ -53,6 +56,7 @@ Public (Unrestricted)
 - **Processing (in notebook 01):**
   - Convert `Date` from text to datetime.
   - Keep months from 2009-9 to 2026-08 (inclusive). Result: 204 months.
+  - Output: `data/processed/world_gold_monthly.csv`
 - **Licence:**
 Public Domain (PDDL)
 
