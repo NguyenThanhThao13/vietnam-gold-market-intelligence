@@ -228,3 +228,5 @@ PROGRESS.md
 
 data/processed/sjc_monthly.csv
 data/processed/gold_premium_monthly.csv
+
+dashboard/*.pbix
