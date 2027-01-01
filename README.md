@@ -23,6 +23,8 @@ Built in Power BI. The template (`dashboard/gold_premium_dashboard.pbit`) contai
 **RQ4 – Can next month's premium be forecast?**
 - On the last 24 months (2024-09 to 2026-08), a naive forecast ("next month = this month") has a mean absolute error of 2.79 percentage points; a regression on last month's premium and world price change reaches 2.71. The difference is too small to say the regression is better: the premium is hard to forecast beyond its own persistence.
 
+**RQ5 – How long did the effect of Decree 24 last?**
+- The 24-month rolling correlation fell from ~0.9 to ~0.5 after Decree 24, but rose again in 2019–2021 under the same policy and hit its low (~0.28) in mid-2024; policy is not the only driver. The recovery after Decree 232 is preliminary (fewer than 24 months of data).
 **Overall:** SJC follows the world gold price, but only partially, and the reaction happens mostly within one month.
 
 ## Problem
@@ -38,6 +40,7 @@ To make this question concrete, this project uses **SJC gold bars** as the bench
 - **RQ3 — Time lag:** Is there evidence of a delayed response between the two markets?
   *Note: with monthly data this can only be answered partially — short lags of a few days are hidden by monthly averages.*
 - **RQ4 — Forecasting:** Can a simple regression on last month's premium and world price change forecast next month's premium better than a naive baseline?
+- **RQ5 — Policy persistence:** How did the co-movement between SJC and world prices change over time, and how long did the effect of Decree 24 last?
   *Note: the original idea of a 7-day forecast was dropped because the free, licence-compatible international gold series is monthly.*
 
 ## Data
